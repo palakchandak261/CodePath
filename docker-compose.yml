@@ -1,0 +1,60 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: codepath_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: codepath
+      POSTGRES_PASSWORD: codepath_secret
+      POSTGRES_DB: codepath_graph
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/db/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  mongo:
+    image: mongo:7
+    container_name: codepath_mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: codepath
+      MONGO_INITDB_ROOT_PASSWORD: codepath_secret
+      MONGO_INITDB_DATABASE: codepath_users
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  redis:
+    image: redis:7-alpine
+    container_name: codepath_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+
+  code-runner:
+    build:
+      context: ./docker/code-runner
+    container_name: codepath_runner
+    restart: unless-stopped
+    ports:
+      - "8001:8001"
+    environment:
+      - MAX_EXECUTION_TIME=10
+      - MAX_MEMORY_MB=128
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+
+volumes:
+  postgres_data:
+  mongo_data:
+  redis_data:

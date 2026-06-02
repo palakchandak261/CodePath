@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    @apply bg-gray-950 text-gray-100 font-sans antialiased;
+    margin: 0;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-gray-900; }
+  ::-webkit-scrollbar-thumb { @apply bg-gray-700 rounded-full; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 font-medium transition-colors;
+  }
+  .card {
+    @apply bg-gray-900 rounded-xl border border-gray-800 p-5;
+  }
+  .badge-mastered { @apply bg-emerald-500/20 text-emerald-400 border border-emerald-500/30; }
+  .badge-proficient { @apply bg-blue-500/20 text-blue-400 border border-blue-500/30; }
+  .badge-learning { @apply bg-yellow-500/20 text-yellow-400 border border-yellow-500/30; }
+  .badge-not-started { @apply bg-gray-700/20 text-gray-500 border border-gray-700/30; }
+}
